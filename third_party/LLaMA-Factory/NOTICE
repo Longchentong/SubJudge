@@ -1,0 +1,30 @@
+LLaMA-Factory
+Copyright 2025 the LlamaFactory team.
+https://github.com/hiyouga/LlamaFactory
+
+This directory holds a modified copy of the LLaMA-Factory source tree (src/llamafactory) at
+commit 8489928769f239667ee746ebfb43cee79c0c91e1 (version 0.9.6.dev0, 2026-07-13). It is
+distributed under the Apache License, Version 2.0 (see LICENSE), including the changes below.
+Every changed or added file carries a notice at its top.
+
+Changes by the SubJudge authors (2026):
+
+  Added: a `score` training stage that learns scalar scores with a batch-wise (matrix)
+  Bradley-Terry objective, adapted from the reward-model stage. Scores are read either from a
+  value head or from the expected digit of the LM head's 0-9 distribution; batches can be
+  grouped by a policy id so that only rows of the same policy are compared.
+    - src/llamafactory/train/score/ (trainer, workflow, metrics, policy-homogeneous batches)
+    - src/llamafactory/data/processor/score.py
+
+  Modified:
+    - data/__init__.py, data/collator.py, data/converter.py, data/loader.py, data/parser.py,
+      data/processor/__init__.py: score and policy_id columns, score collator and processor
+    - hparams/finetuning_args.py, hparams/parser.py, train/tuner.py: the score stage and its
+      arguments
+    - hparams/data_args.py, data/processor/supervised.py: `sft_response_token_limit` (supervise
+      only the first response tokens) and a check that refuses to truncate inputs longer than
+      `cutoff_len`
+
+This distribution includes the training and inference modules for the supplied configurations. Optional interfaces and v1 kernels are omitted.
+
+The SubJudge distribution also limits train/tuner.py to score and SFT, imports only the base trainer from train/rm and disables optional v1 kernels in model/loader.py.

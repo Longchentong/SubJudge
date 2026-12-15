@@ -1,0 +1,9 @@
+# Merge the digit-SFT adapter into the base model before BPO (LLaMA-Factory export).
+# scripts/train_pluriharms.sh supplies model_name_or_path, adapter_name_or_path and export_dir.
+template: qwen3_5
+trust_remote_code: true
+finetuning_type: lora
+export_size: 5
+export_device: auto
+infer_dtype: bfloat16
+export_legacy_format: false

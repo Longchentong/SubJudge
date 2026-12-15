@@ -1,0 +1,44 @@
+# Stage 1 of the PluriHarms student: digit SFT (LLaMA-Factory arguments).
+# scripts/train_pluriharms.sh supplies model_name_or_path, dataset_dir and output_dir.
+# The recipe assumes 4 GPUs (per-device batch 4, no gradient accumulation).
+stage: sft
+do_train: true
+do_eval: true
+trust_remote_code: true
+template: qwen3_5
+enable_thinking: false
+cutoff_len: 8192
+dataset: pluriharms_sft_train
+eval_dataset: pluriharms_sft_val
+val_size: 0
+preprocessing_num_workers: 16
+overwrite_cache: true
+finetuning_type: lora
+lora_target: all
+lora_rank: 8
+lora_alpha: 16
+lora_dropout: 0.0
+bf16: true
+gradient_checkpointing: true
+seed: 42
+data_seed: 42
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+gradient_accumulation_steps: 1
+learning_rate: 3.0e-5
+weight_decay: 0.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+num_train_epochs: 2
+overwrite_output_dir: true
+save_strategy: epoch
+eval_strategy: epoch
+save_total_limit: 2
+save_only_model: false
+report_to: none
+logging_steps: 1
+plot_loss: true
+ddp_timeout: 9000
+train_on_prompt: false
+sft_response_token_limit: 1   # supervise only the single digit token
+packing: false

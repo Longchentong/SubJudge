@@ -1,0 +1,8 @@
+-r requirements.txt
+torch==2.11.0
+torchvision==0.26.0
+transformers==5.17.0
+accelerate>=1.11
+safetensors>=0.5
+jinja2
+Pillow==12.3.0

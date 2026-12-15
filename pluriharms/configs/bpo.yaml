@@ -1,0 +1,49 @@
+# Stage 2 of the PluriHarms student: batch-wise Bradley-Terry preference optimization (BPO) on the
+# merged SFT model, reading the expected digit from the LM head (LLaMA-Factory score stage).
+# scripts/train_pluriharms.sh supplies model_name_or_path, dataset_dir and output_dir.
+# The recipe assumes 4 GPUs; the BT matrix is formed within each device's batch of 16.
+stage: score
+do_train: true
+do_eval: true
+trust_remote_code: true
+template: qwen3_5
+enable_thinking: false
+cutoff_len: 8192
+dataset: pluriharms_bt_train
+eval_dataset: pluriharms_bt_val
+val_size: 0
+preprocessing_num_workers: 16
+overwrite_cache: true
+finetuning_type: lora
+lora_target: all
+lora_rank: 8
+lora_alpha: 16
+lora_dropout: 0.0
+bf16: true
+gradient_checkpointing: true
+seed: 42
+data_seed: 42
+per_device_train_batch_size: 16
+per_device_eval_batch_size: 16
+gradient_accumulation_steps: 1
+learning_rate: 1.0e-5
+weight_decay: 0.1
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+num_train_epochs: 6
+overwrite_output_dir: true
+save_strategy: epoch
+eval_strategy: epoch
+save_total_limit: 6
+save_only_model: false
+report_to: none
+logging_steps: 1
+plot_loss: true
+ddp_timeout: 9000
+score_head_type: lm_head
+score_objective: matrix_bt
+score_beta: 1.0
+score_margin: 0.0
+score_l2_weight: 0.001
+label_names:
+  - scores
